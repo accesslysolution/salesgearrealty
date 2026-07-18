@@ -1,15 +1,25 @@
+"use client";
+
 import { LOCATIONS } from "@/lib/data";
 
 export default function Marquee() {
-  const items = [...LOCATIONS, ...LOCATIONS];
   return (
-    <div className="overflow-hidden border-y border-gold-deep/30 bg-gold py-3" aria-hidden>
-      <div className="marquee-track flex w-max items-center gap-10 whitespace-nowrap">
-        {items.map((l, i) => (
-          <span key={i} className="flex items-center gap-10 text-sm font-bold tracking-[0.2em] text-ink uppercase">
-            {l}
-            <span className="h-1.5 w-1.5 rotate-45 bg-red" />
-          </span>
+    <div className="w-full overflow-hidden border-y border-gold-deep/30 bg-gold py-3.5 px-2 sm:px-6" aria-hidden>
+      <div className="mx-auto flex w-full max-w-7xl items-center justify-between">
+        {LOCATIONS.map((l, i) => (
+          <div
+            key={l}
+            className="relative flex flex-1 items-center justify-center px-1 sm:px-4"
+          >
+            {/* Upgraded from font-bold to font-black for maximum boldness */}
+            <span className="text-center text-[11px] font-black tracking-[0.15em] text-ink uppercase sm:text-xs md:text-sm md:tracking-[0.2em] truncate">
+              {l}
+            </span>
+            
+            {i !== LOCATIONS.length - 1 && (
+              <span className="absolute -right-0.5 top-1/2 h-1.5 w-1.5 -translate-y-1/2 shrink-0 rotate-45 bg-red sm:-right-1" />
+            )}
+          </div>
         ))}
       </div>
     </div>

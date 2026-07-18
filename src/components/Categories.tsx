@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 import { CATEGORIES } from "@/lib/data";
 import SectionHeading from "./SectionHeading";
 
-// Local AVIF images to replace the external Unsplash URLs
+// Local AVIF images to replace external URLs
 const LOCAL_IMAGES = [
   "/images/hero1.avif",
   "/images/hero2.avif",
@@ -19,7 +19,7 @@ export default function Categories() {
     <section className="bg-paper py-20 lg:py-28">
       <div className="mx-auto max-w-7xl px-5 lg:px-8">
         <SectionHeading
-          eyebrow="Browse by category"
+          eyebrow="" /* Passes empty string to satisfy TypeScript without rendering text */
           title="What are you looking for?"
           subtitle="Six ways to start your search — every category screened by our legal desk before it reaches you."
         />
@@ -28,6 +28,9 @@ export default function Categories() {
           {CATEGORIES.map((c, i) => {
             // Cycle through the 4 local images based on the item index
             const imageSrc = LOCAL_IMAGES[i % LOCAL_IMAGES.length];
+            
+            // Overrides the title of the first category to include 1, 2, and 3 BHKs
+            const displayTitle = i === 0 ? "1, 2 & 3 BHK Apartments" : c.title;
 
             return (
               <motion.a
@@ -41,7 +44,7 @@ export default function Categories() {
               >
                 <Image
                   src={imageSrc}
-                  alt={c.title}
+                  alt={displayTitle}
                   fill
                   sizes="(max-width: 768px) 50vw, 33vw"
                   className="object-cover transition-transform duration-500 group-hover:scale-105"
@@ -50,7 +53,7 @@ export default function Categories() {
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-4 md:p-5">
                   <div>
                     <h3 className="font-[family-name:var(--font-display)] text-lg font-semibold text-white md:text-xl">
-                      {c.title}
+                      {displayTitle}
                     </h3>
                     <p className="text-xs font-semibold text-gold md:text-sm">{c.count}</p>
                   </div>
