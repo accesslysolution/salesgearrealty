@@ -13,7 +13,6 @@ export const NAV_LINKS = [
   { label: "About", href: "#about" },
   { label: "Services", href: "#services" },
   { label: "Projects", href: "#projects" },
-  { label: "For Builders", href: "#partner" },
   { label: "Contact", href: "#contact" },
 ];
 

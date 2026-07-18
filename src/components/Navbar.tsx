@@ -10,12 +10,49 @@ import { NAV_LINKS } from "@/lib/data";
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  // ── State to track the active section ID ──
+  const [activeSection, setActiveSection] = useState("");
 
+  // Handle background blur on scroll
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // ── IntersectionObserver to highlight active link on scroll ──
+  useEffect(() => {
+    // Extract section IDs without the '#' (e.g., "home", "about")
+    const sectionIds = NAV_LINKS.map((link) => link.href.replace("#", ""));
+    const elements = sectionIds
+      .map((id) => document.getElementById(id))
+      .filter(Boolean) as HTMLElement[];
+
+    if (elements.length === 0) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        // Find the section that is currently most visible in the viewport
+        const visibleSections = entries.filter((entry) => entry.isIntersecting);
+        if (visibleSections.length > 0) {
+          // Sort by intersection ratio to get the most dominant section on screen
+          visibleSections.sort(
+            (a, b) => b.intersectionRatio - a.intersectionRatio
+          );
+          setActiveSection(`#${visibleSections[0].target.id}`);
+        }
+      },
+      {
+        // Trigger when a section reaches roughly the middle of the screen
+        rootMargin: "-20% 0px -40% 0px",
+        threshold: [0.1, 0.3, 0.5, 0.7],
+      }
+    );
+
+    elements.forEach((el) => observer.observe(el));
+
+    return () => observer.disconnect();
   }, []);
 
   return (
@@ -52,16 +89,29 @@ export default function Navbar() {
 
           {/* Desktop nav */}
           <nav className="hidden items-center gap-8 lg:flex" aria-label="Primary">
-            {NAV_LINKS.map((l) => (
-              <Link
-                key={l.href}
-                href={l.href}
-                className="group relative text-sm font-medium tracking-wide text-white/80 transition-colors hover:text-gold"
-              >
-                {l.label}
-                <span className="absolute -bottom-1.5 left-0 h-0.5 w-0 rounded-full bg-gold transition-all duration-300 group-hover:w-full" />
-              </Link>
-            ))}
+            {NAV_LINKS.map((l) => {
+              const isActive = activeSection === l.href;
+              return (
+                <Link
+                  key={l.href}
+                  href={l.href}
+                  onClick={() => setActiveSection(l.href)}
+                  className={`group relative text-sm font-medium tracking-wide transition-colors duration-300 ${
+                    isActive
+                      ? "text-gold font-semibold"
+                      : "text-white/80 hover:text-gold"
+                  }`}
+                >
+                  {l.label}
+                  {/* Underline grows on hover AND stays expanded when active */}
+                  <span
+                    className={`absolute -bottom-1.5 left-0 h-0.5 rounded-full bg-gold transition-all duration-300 ${
+                      isActive ? "w-full shadow-[0_0_8px_rgba(201,168,76,0.6)]" : "w-0 group-hover:w-full"
+                    }`}
+                  />
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Desktop Right Actions */}
@@ -111,17 +161,30 @@ export default function Navbar() {
               aria-label="Mobile"
             >
               <div className="flex flex-col gap-1.5">
-                {NAV_LINKS.map((l) => (
-                  <Link
-                    key={l.href}
-                    href={l.href}
-                    onClick={() => setOpen(false)}
-                    className="rounded-xl px-4 py-3 text-base font-medium text-white/85 transition-colors hover:bg-white/5 hover:text-gold"
-                  >
-                    {l.label}
-                  </Link>
-                ))}
-                
+                {NAV_LINKS.map((l) => {
+                  const isActive = activeSection === l.href;
+                  return (
+                    <Link
+                      key={l.href}
+                      href={l.href}
+                      onClick={() => {
+                        setActiveSection(l.href);
+                        setOpen(false);
+                      }}
+                      className={`rounded-xl px-4 py-3 text-base font-medium transition-all duration-200 flex items-center justify-between ${
+                        isActive
+                          ? "bg-gold/15 text-gold border border-gold/30 font-semibold"
+                          : "text-white/85 hover:bg-white/5 hover:text-gold"
+                      }`}
+                    >
+                      {l.label}
+                      {isActive && (
+                        <span className="h-1.5 w-1.5 rounded-full bg-gold shadow-[0_0_6px_rgba(201,168,76,0.8)]" />
+                      )}
+                    </Link>
+                  );
+                })}
+
                 <div className="my-3 h-px w-full bg-gradient-to-r from-transparent via-white/15 to-transparent" />
 
                 <a
