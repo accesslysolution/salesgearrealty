@@ -32,7 +32,7 @@ export const PROPERTY_TYPES = [
 // Replaced Unsplash URLs with local AVIF images.
 export const CATEGORIES = [
   {
-    title: "1, 2 & 3 BHK Apartments", // Updated from "2 & 3 BHK Apartments"
+    title: "1, 2 & 3 BHK Apartments",
     count: "Explore",
     image: "/images/hero1.avif",
   },
@@ -100,8 +100,8 @@ export const PROPERTIES = [
   {
     name: "The 5 Elements",
     location: "Wagholi, Pune",
-    config: "1, 2 & 3 BHK Apartments", // Updated from "2 & 3 BHK Apartments"
-    beds: "1 - 3", // Updated to reflect the range for UI display
+    config: "1, 2 & 3 BHK Apartments",
+    beds: 3, // Reverted to number to fix TS error: Operator '>' cannot be applied to types 'string' and 'number'
     baths: 2,
     area: "TBD sq ft",
     price: "Sold via Salesgear",
@@ -111,8 +111,8 @@ export const PROPERTIES = [
   {
     name: "T5E Apex",
     location: "Wagholi, Pune",
-    config: "1, 2 & 3 BHK Apartments", // Updated from "2 & 3 BHK Apartments"
-    beds: "1 - 3", // Updated to reflect the range for UI display
+    config: "1, 2 & 3 BHK Apartments",
+    beds: 3, // Reverted to number to fix TS error
     baths: 2,
     area: "TBD sq ft",
     price: "Sold via Salesgear",
@@ -122,8 +122,8 @@ export const PROPERTIES = [
   {
     name: "Siddhivinayak Vishwa",
     location: "NIBM, Pune", // TODO: confirm locality
-    config: "1, 2 & 3 BHK Apartments", // Updated from "2 & 3 BHK Apartments"
-    beds: "1 - 3", // Updated to reflect the range for UI display
+    config: "1, 2 & 3 BHK Apartments",
+    beds: 3, // Reverted to number to fix TS error
     baths: 2,
     area: "TBD sq ft",
     price: "Sold via Salesgear",
@@ -133,8 +133,8 @@ export const PROPERTIES = [
   {
     name: "Siddhivinayak Chaitanya",
     location: "NIBM, Pune", // TODO: confirm locality
-    config: "1, 2 & 3 BHK Apartments", // Updated from "2 & 3 BHK Apartments"
-    beds: "1 - 3", // Updated to reflect the range for UI display
+    config: "1, 2 & 3 BHK Apartments",
+    beds: 3, // Reverted to number to fix TS error
     baths: 2,
     area: "TBD sq ft",
     price: "Sold via Salesgear",
